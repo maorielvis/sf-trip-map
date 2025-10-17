@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_529c68963f2b805ceb41e4e5c893d8d8 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 20px; left: 20px; width: 250px; z-index:9999; font-size:14px;
+background: white; padding: 10px 12px; border: 2px solid #444; border-radius: 8px;">
+<b>Map Legend</b><br>
+<span style="color:#2A81CB;">■</span> 🏨 Hotel<br>
+<span style="color:#800080;">■</span> 💻 Databricks HQ<br>
+<span style="color:#2ecc71;">■</span> 🍔 Food & Coffee<br>
+<span style="color:#e74c3c;">■</span> 🏙 Landmarks<br>
+<span style="color:#145A32;">■</span> 🌲 Nature<br>
+<span style="color:#f39c12;">■</span> 🏈 Game Day<br>
+<span style="color:#5f9ea0;">■</span> ✈️ Airport<br>
+</div>
+    
+            <div class="folium-map" id="map_529c68963f2b805ceb41e4e5c893d8d8" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_529c68963f2b805ceb41e4e5c893d8d8 = L.map(
+                "map_529c68963f2b805ceb41e4e5c893d8d8",
+                {
+                    center: [37.789, -122.4075],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 13,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4bfb6512fe8398481107677fca344ea4 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var marker_cfde65946d6a07c626374595c3b74f04 = L.marker(
+                [37.789, -122.4075],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_f751e437defc8027b264c0650b7c4a61 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_cfde65946d6a07c626374595c3b74f04.setIcon(icon_f751e437defc8027b264c0650b7c4a61);
+        
+    
+        var popup_6792c9e286d85292debc6cc11af8fee1 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_4d1397d46f0471b12b1e4e5267c7c462 = $(`<div id="html_4d1397d46f0471b12b1e4e5267c7c462" style="width: 100.0%; height: 100.0%;">Marriott Union Square (Hotel) • 🏨 Hotel</div>`)[0];
+            popup_6792c9e286d85292debc6cc11af8fee1.setContent(html_4d1397d46f0471b12b1e4e5267c7c462);
+        
+
+        marker_cfde65946d6a07c626374595c3b74f04.bindPopup(popup_6792c9e286d85292debc6cc11af8fee1)
+        ;
+
+        
+    
+    
+            marker_cfde65946d6a07c626374595c3b74f04.bindTooltip(
+                `<div>
+                     Marriott Union Square (Hotel)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_6e5bc56756b500fb30f430e216a0ed2f = L.marker(
+                [37.7901, -122.4013],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_7a73853578ecab5cad89255b437a4a4a = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "purple", "prefix": "glyphicon"}
+            );
+            marker_6e5bc56756b500fb30f430e216a0ed2f.setIcon(icon_7a73853578ecab5cad89255b437a4a4a);
+        
+    
+        var popup_c933f8bc98ba52182089fd7729871675 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_c612364d656afe94550a9e68b92160ac = $(`<div id="html_c612364d656afe94550a9e68b92160ac" style="width: 100.0%; height: 100.0%;">One Sansome (Databricks HQ) • 💻 Databricks HQ</div>`)[0];
+            popup_c933f8bc98ba52182089fd7729871675.setContent(html_c612364d656afe94550a9e68b92160ac);
+        
+
+        marker_6e5bc56756b500fb30f430e216a0ed2f.bindPopup(popup_c933f8bc98ba52182089fd7729871675)
+        ;
+
+        
+    
+    
+            marker_6e5bc56756b500fb30f430e216a0ed2f.bindTooltip(
+                `<div>
+                     One Sansome (Databricks HQ)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_ea317b12f549650051911ae14be810ed = L.marker(
+                [37.7955, -122.3937],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_085e5feb17a95c9d14c2841d66f3b300 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_ea317b12f549650051911ae14be810ed.setIcon(icon_085e5feb17a95c9d14c2841d66f3b300);
+        
+    
+        var popup_ac40a161a3bd4d047021e847ce4e6b45 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_1051c9df185d960800ad64dec7a8519a = $(`<div id="html_1051c9df185d960800ad64dec7a8519a" style="width: 100.0%; height: 100.0%;">Ferry Building (Food/Coffee/Gifts) • 🍔 Food & Coffee</div>`)[0];
+            popup_ac40a161a3bd4d047021e847ce4e6b45.setContent(html_1051c9df185d960800ad64dec7a8519a);
+        
+
+        marker_ea317b12f549650051911ae14be810ed.bindPopup(popup_ac40a161a3bd4d047021e847ce4e6b45)
+        ;
+
+        
+    
+    
+            marker_ea317b12f549650051911ae14be810ed.bindTooltip(
+                `<div>
+                     Ferry Building (Food/Coffee/Gifts)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_4775cd844bd724400ee159a42806cc1f = L.marker(
+                [37.807, -122.4177],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_07f93a1b0b8d316a052dd8bcbb39264e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_4775cd844bd724400ee159a42806cc1f.setIcon(icon_07f93a1b0b8d316a052dd8bcbb39264e);
+        
+    
+        var popup_78b1e33e5d20619a925b0bdfb981eb8b = L.popup({"maxWidth": "100%"});
+
+        
+            var html_db609a950455fa294cdd92a78683e35d = $(`<div id="html_db609a950455fa294cdd92a78683e35d" style="width: 100.0%; height: 100.0%;">In-N-Out Burger (Fisherman’s Wharf) • 🍔 Food & Coffee</div>`)[0];
+            popup_78b1e33e5d20619a925b0bdfb981eb8b.setContent(html_db609a950455fa294cdd92a78683e35d);
+        
+
+        marker_4775cd844bd724400ee159a42806cc1f.bindPopup(popup_78b1e33e5d20619a925b0bdfb981eb8b)
+        ;
+
+        
+    
+    
+            marker_4775cd844bd724400ee159a42806cc1f.bindTooltip(
+                `<div>
+                     In-N-Out Burger (Fisherman’s Wharf)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_c88dd373ce44a7eed4680511411167bb = L.marker(
+                [37.7886, -122.41],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_b0fc74f3af5af6851214fb21f329a223 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_c88dd373ce44a7eed4680511411167bb.setIcon(icon_b0fc74f3af5af6851214fb21f329a223);
+        
+    
+        var popup_32d7bf0bed9ea4a30082a43681896649 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_0c5ec48e3d893ba9f60120ddb3af1a50 = $(`<div id="html_0c5ec48e3d893ba9f60120ddb3af1a50" style="width: 100.0%; height: 100.0%;">Golden Gate Tap Room (Thu Sports Bar) • 🍔 Food & Coffee</div>`)[0];
+            popup_32d7bf0bed9ea4a30082a43681896649.setContent(html_0c5ec48e3d893ba9f60120ddb3af1a50);
+        
+
+        marker_c88dd373ce44a7eed4680511411167bb.bindPopup(popup_32d7bf0bed9ea4a30082a43681896649)
+        ;
+
+        
+    
+    
+            marker_c88dd373ce44a7eed4680511411167bb.bindTooltip(
+                `<div>
+                     Golden Gate Tap Room (Thu Sports Bar)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_1401f5ba48e1abc16661c6dad2a3f2c8 = L.marker(
+                [37.7815, -122.408],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_1c65d784bc376d503bf9bccdf4944995 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_1401f5ba48e1abc16661c6dad2a3f2c8.setIcon(icon_1c65d784bc376d503bf9bccdf4944995);
+        
+    
+        var popup_ef2741c5e53d0ba5864debaa24c1f4a2 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_35d969480673d6eddf30de7562198efc = $(`<div id="html_35d969480673d6eddf30de7562198efc" style="width: 100.0%; height: 100.0%;">The Chieftain Irish Pub (Fri Pub) • 🍔 Food & Coffee</div>`)[0];
+            popup_ef2741c5e53d0ba5864debaa24c1f4a2.setContent(html_35d969480673d6eddf30de7562198efc);
+        
+
+        marker_1401f5ba48e1abc16661c6dad2a3f2c8.bindPopup(popup_ef2741c5e53d0ba5864debaa24c1f4a2)
+        ;
+
+        
+    
+    
+            marker_1401f5ba48e1abc16661c6dad2a3f2c8.bindTooltip(
+                `<div>
+                     The Chieftain Irish Pub (Fri Pub)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_913d09f6da07969c5f668a0bfe8c8a96 = L.marker(
+                [37.7888, -122.4031],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_fc0bfd88b892bda945d5da6faafa167d = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_913d09f6da07969c5f668a0bfe8c8a96.setIcon(icon_fc0bfd88b892bda945d5da6faafa167d);
+        
+    
+        var popup_d34671a11bd956ec6f17162679dd98cb = L.popup({"maxWidth": "100%"});
+
+        
+            var html_b7fce3dd21873ffda8b5d7af097d4663 = $(`<div id="html_b7fce3dd21873ffda8b5d7af097d4663" style="width: 100.0%; height: 100.0%;">Mazarine Coffee • 🍔 Food & Coffee</div>`)[0];
+            popup_d34671a11bd956ec6f17162679dd98cb.setContent(html_b7fce3dd21873ffda8b5d7af097d4663);
+        
+
+        marker_913d09f6da07969c5f668a0bfe8c8a96.bindPopup(popup_d34671a11bd956ec6f17162679dd98cb)
+        ;
+
+        
+    
+    
+            marker_913d09f6da07969c5f668a0bfe8c8a96.bindTooltip(
+                `<div>
+                     Mazarine Coffee
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_23677938b8342cf5ead927bd41a15cf5 = L.marker(
+                [37.8024, -122.4058],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_0279e6cbac8bcfac346714fca6ec3d39 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_23677938b8342cf5ead927bd41a15cf5.setIcon(icon_0279e6cbac8bcfac346714fca6ec3d39);
+        
+    
+        var popup_3a90dcf0e56b9795210b0ffd712b7fd8 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_ea876821544670a425f154b6aa05ca8c = $(`<div id="html_ea876821544670a425f154b6aa05ca8c" style="width: 100.0%; height: 100.0%;">Coit Tower • 🏙 Landmarks</div>`)[0];
+            popup_3a90dcf0e56b9795210b0ffd712b7fd8.setContent(html_ea876821544670a425f154b6aa05ca8c);
+        
+
+        marker_23677938b8342cf5ead927bd41a15cf5.bindPopup(popup_3a90dcf0e56b9795210b0ffd712b7fd8)
+        ;
+
+        
+    
+    
+            marker_23677938b8342cf5ead927bd41a15cf5.bindTooltip(
+                `<div>
+                     Coit Tower
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_ff4fe0aa198b35726193cbf75b127190 = L.marker(
+                [37.769, -122.4469],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_eca48b10ca9c3d71b47baacf996ce570 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_ff4fe0aa198b35726193cbf75b127190.setIcon(icon_eca48b10ca9c3d71b47baacf996ce570);
+        
+    
+        var popup_ae89bab003357504558bfe3a6eea7165 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_8be88c931934c3965a4894265b186578 = $(`<div id="html_8be88c931934c3965a4894265b186578" style="width: 100.0%; height: 100.0%;">Haight–Ashbury • 🏙 Landmarks</div>`)[0];
+            popup_ae89bab003357504558bfe3a6eea7165.setContent(html_8be88c931934c3965a4894265b186578);
+        
+
+        marker_ff4fe0aa198b35726193cbf75b127190.bindPopup(popup_ae89bab003357504558bfe3a6eea7165)
+        ;
+
+        
+    
+    
+            marker_ff4fe0aa198b35726193cbf75b127190.bindTooltip(
+                `<div>
+                     Haight–Ashbury
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_55a6b9a2cf93e9d0f398a2bb4f0690fc = L.marker(
+                [37.7764, -122.4346],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_db40a457df9e71f77ac516f81826f7e4 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_55a6b9a2cf93e9d0f398a2bb4f0690fc.setIcon(icon_db40a457df9e71f77ac516f81826f7e4);
+        
+    
+        var popup_a8e9ce1a7c7c345ccddb18853b0b6e10 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_004804ab21e853d23245825bc82ef79e = $(`<div id="html_004804ab21e853d23245825bc82ef79e" style="width: 100.0%; height: 100.0%;">Alamo Square Painted Ladies • 🏙 Landmarks</div>`)[0];
+            popup_a8e9ce1a7c7c345ccddb18853b0b6e10.setContent(html_004804ab21e853d23245825bc82ef79e);
+        
+
+        marker_55a6b9a2cf93e9d0f398a2bb4f0690fc.bindPopup(popup_a8e9ce1a7c7c345ccddb18853b0b6e10)
+        ;
+
+        
+    
+    
+            marker_55a6b9a2cf93e9d0f398a2bb4f0690fc.bindTooltip(
+                `<div>
+                     Alamo Square Painted Ladies
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_56dc7a7c6640fa28ea3ab03323dd9d6d = L.marker(
+                [37.81, -122.4105],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_1ea74cbe2d6193b31cf4b517ea3742b7 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_56dc7a7c6640fa28ea3ab03323dd9d6d.setIcon(icon_1ea74cbe2d6193b31cf4b517ea3742b7);
+        
+    
+        var popup_435180bebde2f602f3a3e85e64eb982a = L.popup({"maxWidth": "100%"});
+
+        
+            var html_1020d7759a042a5ed85e221fa0ae70f4 = $(`<div id="html_1020d7759a042a5ed85e221fa0ae70f4" style="width: 100.0%; height: 100.0%;">Alcatraz Landing (Pier 33) • 🏙 Landmarks</div>`)[0];
+            popup_435180bebde2f602f3a3e85e64eb982a.setContent(html_1020d7759a042a5ed85e221fa0ae70f4);
+        
+
+        marker_56dc7a7c6640fa28ea3ab03323dd9d6d.bindPopup(popup_435180bebde2f602f3a3e85e64eb982a)
+        ;
+
+        
+    
+    
+            marker_56dc7a7c6640fa28ea3ab03323dd9d6d.bindTooltip(
+                `<div>
+                     Alcatraz Landing (Pier 33)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_6f7ac05a2fb208dc2b818dcf7b5b12ea = L.marker(
+                [37.8078, -122.474],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_db065c685a35fdd474f34bfec797e190 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_6f7ac05a2fb208dc2b818dcf7b5b12ea.setIcon(icon_db065c685a35fdd474f34bfec797e190);
+        
+    
+        var popup_d7a7a9c23aaef1d37d9fecc71d699239 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_f7d8fb8a4b7e81f8bb31fc8f1e0ea01c = $(`<div id="html_f7d8fb8a4b7e81f8bb31fc8f1e0ea01c" style="width: 100.0%; height: 100.0%;">Golden Gate Bridge Welcome Center • 🏙 Landmarks</div>`)[0];
+            popup_d7a7a9c23aaef1d37d9fecc71d699239.setContent(html_f7d8fb8a4b7e81f8bb31fc8f1e0ea01c);
+        
+
+        marker_6f7ac05a2fb208dc2b818dcf7b5b12ea.bindPopup(popup_d7a7a9c23aaef1d37d9fecc71d699239)
+        ;
+
+        
+    
+    
+            marker_6f7ac05a2fb208dc2b818dcf7b5b12ea.bindTooltip(
+                `<div>
+                     Golden Gate Bridge Welcome Center
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_45564392ae649d634e00b638ca7a3e79 = L.marker(
+                [37.802, -122.4488],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_821f3c82595f8e839348a3a96e3e63e5 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_45564392ae649d634e00b638ca7a3e79.setIcon(icon_821f3c82595f8e839348a3a96e3e63e5);
+        
+    
+        var popup_73a341755622b96a6342e76341f7ea3b = L.popup({"maxWidth": "100%"});
+
+        
+            var html_1f93fa54852feb824c857c596a4b9a7f = $(`<div id="html_1f93fa54852feb824c857c596a4b9a7f" style="width: 100.0%; height: 100.0%;">Palace of Fine Arts • 🏙 Landmarks</div>`)[0];
+            popup_73a341755622b96a6342e76341f7ea3b.setContent(html_1f93fa54852feb824c857c596a4b9a7f);
+        
+
+        marker_45564392ae649d634e00b638ca7a3e79.bindPopup(popup_73a341755622b96a6342e76341f7ea3b)
+        ;
+
+        
+    
+    
+            marker_45564392ae649d634e00b638ca7a3e79.bindTooltip(
+                `<div>
+                     Palace of Fine Arts
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_a5371f51098f2ed4d4689408524f9cf0 = L.marker(
+                [37.8954, -122.578],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_59fab74fdb14a34a6c8db0aca14a73c6 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "darkgreen", "prefix": "glyphicon"}
+            );
+            marker_a5371f51098f2ed4d4689408524f9cf0.setIcon(icon_59fab74fdb14a34a6c8db0aca14a73c6);
+        
+    
+        var popup_e4b6b58fe62c0e2fcd7a83a637d37e02 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_3933648b237f72d45cb529fb411bf589 = $(`<div id="html_3933648b237f72d45cb529fb411bf589" style="width: 100.0%; height: 100.0%;">Muir Woods (Optional) • 🌲 Nature</div>`)[0];
+            popup_e4b6b58fe62c0e2fcd7a83a637d37e02.setContent(html_3933648b237f72d45cb529fb411bf589);
+        
+
+        marker_a5371f51098f2ed4d4689408524f9cf0.bindPopup(popup_e4b6b58fe62c0e2fcd7a83a637d37e02)
+        ;
+
+        
+    
+    
+            marker_a5371f51098f2ed4d4689408524f9cf0.bindTooltip(
+                `<div>
+                     Muir Woods (Optional)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_90fdb6d835a3315a051de27b9af31f68 = L.marker(
+                [37.7857, -122.4004],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_42fb88a6795100ae74f22def0ac698de = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "orange", "prefix": "glyphicon"}
+            );
+            marker_90fdb6d835a3315a051de27b9af31f68.setIcon(icon_42fb88a6795100ae74f22def0ac698de);
+        
+    
+        var popup_e2729a1c3d026db7844312a97fdeea77 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_34d4c91ab5b6efe6cc10ead9052ef56a = $(`<div id="html_34d4c91ab5b6efe6cc10ead9052ef56a" style="width: 100.0%; height: 100.0%;">W Hotel (Pre-game drinks) • 🏈 Game Day</div>`)[0];
+            popup_e2729a1c3d026db7844312a97fdeea77.setContent(html_34d4c91ab5b6efe6cc10ead9052ef56a);
+        
+
+        marker_90fdb6d835a3315a051de27b9af31f68.bindPopup(popup_e2729a1c3d026db7844312a97fdeea77)
+        ;
+
+        
+    
+    
+            marker_90fdb6d835a3315a051de27b9af31f68.bindTooltip(
+                `<div>
+                     W Hotel (Pre-game drinks)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_64597c604a7c21f80765f1bbcc486776 = L.marker(
+                [37.403, -121.97],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_ab332ba74c761046807f5ad987209f42 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "orange", "prefix": "glyphicon"}
+            );
+            marker_64597c604a7c21f80765f1bbcc486776.setIcon(icon_ab332ba74c761046807f5ad987209f42);
+        
+    
+        var popup_b020054446b659bc87d64e72f0dd409f = L.popup({"maxWidth": "100%"});
+
+        
+            var html_82a93b978b1ed785c4d028627afc7a2d = $(`<div id="html_82a93b978b1ed785c4d028627afc7a2d" style="width: 100.0%; height: 100.0%;">Levi’s Stadium (49ers v Falcons) • 🏈 Game Day</div>`)[0];
+            popup_b020054446b659bc87d64e72f0dd409f.setContent(html_82a93b978b1ed785c4d028627afc7a2d);
+        
+
+        marker_64597c604a7c21f80765f1bbcc486776.bindPopup(popup_b020054446b659bc87d64e72f0dd409f)
+        ;
+
+        
+    
+    
+            marker_64597c604a7c21f80765f1bbcc486776.bindTooltip(
+                `<div>
+                     Levi’s Stadium (49ers v Falcons)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_4cbc30276e7aea4f117a67853dcf06f7 = L.marker(
+                [37.6213, -122.379],
+                {}
+            ).addTo(map_529c68963f2b805ceb41e4e5c893d8d8);
+        
+    
+            var icon_c7558924377fbae543de664169e1b8de = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "cadetblue", "prefix": "glyphicon"}
+            );
+            marker_4cbc30276e7aea4f117a67853dcf06f7.setIcon(icon_c7558924377fbae543de664169e1b8de);
+        
+    
+        var popup_4ee41de86d298109367322f83454bbb2 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_1dd995d3ca1973b0ed474183603ff6fe = $(`<div id="html_1dd995d3ca1973b0ed474183603ff6fe" style="width: 100.0%; height: 100.0%;">SFO Airport • ✈️ Airport</div>`)[0];
+            popup_4ee41de86d298109367322f83454bbb2.setContent(html_1dd995d3ca1973b0ed474183603ff6fe);
+        
+
+        marker_4cbc30276e7aea4f117a67853dcf06f7.bindPopup(popup_4ee41de86d298109367322f83454bbb2)
+        ;
+
+        
+    
+    
+            marker_4cbc30276e7aea4f117a67853dcf06f7.bindTooltip(
+                `<div>
+                     SFO Airport
+                 </div>`,
+                {"sticky": true}
+            );
+        
+</script>
+</html>
